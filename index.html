@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🔓 Lab de Sécurité - Mon Site</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #1a1a1a; color: white; }
+        .zone { background: #2d2d2d; padding: 20px; margin: 15px; border-radius: 10px; }
+        input, button { padding: 10px; margin: 5px; }
+    </style>
+</head>
+<body>
+    <h1>🎯 Mon Site de Test Pentesting</h1>
+    <p>Site hébergé sur GitHub Pages - Tests 100% autorisés !</p>
+
+    <!-- ZONE 1 : FAILLE XSS -->
+    <div class="zone">
+        <h3>🔍 Recherche (XSS)</h3>
+        <input type="text" id="searchInput" placeholder="Tapez du code malveillant...">
+        <button onclick="vulnerableSearch()">Rechercher</button>
+        <div id="searchResult"></div>
+    </div>
+
+    <!-- ZONE 2 : FAILLE INJECTION SIMULÉE -->
+    <div class="zone">
+        <h3>🗃️ Connexion (Injection)</h3>
+        <input type="text" id="username" placeholder="Nom d'utilisateur">
+        <input type="password" id="password" placeholder="Mot de passe">
+        <button onclick="vulnerableLogin()">Se connecter</button>
+        <div id="loginResult"></div>
+    </div>
+
+    <!-- ZONE 3 : VOL DE COOKIES -->
+    <div class="zone">
+        <h3>🍪 Tes Cookies :</h3>
+        <div id="cookieDisplay"></div>
+    </div>
+
+    <script>
+        // Afficher les cookies
+        document.getElementById('cookieDisplay').textContent = document.cookie || "Aucun cookie";
+
+        // ⚠️ FAILLE XSS DANGEREUSE
+        function vulnerableSearch() {
+            var search = document.getElementById('searchInput').value;
+            // DANGER : innerHTML non sécurisé !
+            document.getElementById('searchResult').innerHTML = 
+                '<strong>Résultat :</strong> ' + search;
+        }
+
+        // ⚠️ FAILLE INJECTION
+        function vulnerableLogin() {
+            var user = document.getElementById('username').value;
+            var pass = document.getElementById('password').value;
+            
+            // Simulation d'une injection SQL
+            var fakeSQL = "SELECT * FROM users WHERE username = '" + user + "' AND password = '" + pass + "'";
+            
+            document.getElementById('loginResult').innerHTML = 
+                '<strong>Requête simulée :</strong><br>' + fakeSQL +
+                '<br><br>⚠️ Faille d\'injection détectée !';
+        }
+    </script>
+</body>
+</html>
